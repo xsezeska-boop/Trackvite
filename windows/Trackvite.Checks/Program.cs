@@ -1,0 +1,82 @@
+using Trackvite.Core;
+
+var checks = 0;
+void Check(bool ok, string name) { if (!ok) throw new Exception(name); checks++; Console.WriteLine("PASS " + name); }
+var now = new DateTimeOffset(2026, 11, 20, 12, 0, 0, TimeSpan.Zero).ToLocalTime();
+var state = new SavedState();
+var task = new FocusTask { Title = "Code", Start = now, Minutes = 25, WorkApps = ["code.exe"], BlockedApps = ["discord.exe", "code.exe"] };
+state.Tasks.Add(task);
+var engine = new TrackingEngine(state);
+Check(!engine.ScreenTimeEnabled && !engine.TasksEnabled, "tracking requires explicit start");
+engine.Sample(now, "code.exe", false); engine.Sample(now.AddSeconds(1), "code.exe", false);
+Check(state.AppSeconds.Count == 0 && task.AppSeconds.Count == 0, "no tracking while off");
+engine.TasksEnabled = true; engine.ScreenTimeEnabled = true; engine.ResetSample();
+engine.Sample(now, "CODE.EXE", false); engine.Sample(now.AddSeconds(1), "code.exe", false);
+Check(state.AppSeconds["code.exe"] == 1 && task.AppSeconds["code.exe"] == 1, "app and task accounting / canonical app name");
+engine.Sample(now.AddSeconds(2), "code.exe", true); engine.Sample(now.AddSeconds(3), "code.exe", true);
+Check(state.AppSeconds["code.exe"] == 1 && task.IdleSeconds == 2, "idle excluded from app totals");
+engine.Sample(now.AddHours(1), "code.exe", false);
+Check(state.AppSeconds["code.exe"] == 1, "sleep gap excluded");
+engine.Sample(now.AddMinutes(-1), "code.exe", false);
+Check(state.AppSeconds["code.exe"] == 1, "backward clock excluded");
+engine.ResetSample(); engine.Sample(now.AddSeconds(5), null, false); engine.Sample(now.AddSeconds(6), "code.exe", false);
+Check(state.AppSeconds["code.exe"] == 1, "unknown and own app excluded");
+Check(engine.BlockReason("CODE.EXE", now) is null, "work apps override task distractions");
+Check(engine.BlockReason("DISCORD.EXE", now) is not null, "task blocks match case insensitive");
+engine.TasksEnabled = false;
+state.Limits.Add(new AppLimit { App = "code.exe", Minutes = 0 });
+Check(engine.BlockReason("code.exe", now) is not null, "block now / zero budget");
+engine.ScreenTimeEnabled = false;
+Check(engine.BlockReason("code.exe", now) is null, "limits pause with screen time");
+engine.ScreenTimeEnabled = true;
+state.Limits[0].Minutes = 1;
+state.AppSeconds["code.exe"] = 60;
+Check(engine.BlockReason("code.exe", now) is not null, "daily allowance boundary");
+state.Limits[0].Enabled = false;
+Check(engine.BlockReason("code.exe", now) is null, "disabled rules never block");
+engine.Sample(now.AddDays(1), "code.exe", false);
+Check(state.AppSeconds.Count == 0, "day rollover resets daily counters");
+engine.ResetSample();
+var midnight = new DateTimeOffset(now.LocalDateTime.Date.AddDays(2), now.Offset);
+engine.Sample(midnight.AddSeconds(-1), "code.exe", false); engine.Sample(midnight.AddSeconds(1), "code.exe", false);
+Check(state.AppSeconds["code.exe"] == 1, "midnight interval credits only current day");
+Check(task.WindowStart(now) == now && task.WindowStart(now.AddMinutes(25)) is null, "task start inclusive / end exclusive");
+var daily = new FocusTask { Title = "Daily", Start = now.AddHours(11.5), Minutes = 120, Daily = true };
+Check(daily.WindowStart(daily.Start.AddHours(1)) is not null, "daily task across midnight");
+daily.Finish(daily.Start.AddMinutes(10));
+Check(daily.WindowStart(daily.Start.AddMinutes(20)) is null && daily.WindowStart(daily.Start.AddDays(1).AddMinutes(20)) is not null, "finish daily skips only current occurrence");
+task.Finish(now);
+Check(task.Completed && task.WindowStart(now) is null, "finish one-shot task");
+var bounded = new TrackingEngine(new SavedState()) { ScreenTimeEnabled = true };
+for (var i = 0; i < 600; i++) { bounded.Sample(now.AddSeconds(i), $"app{i}.exe", false); }
+Check(bounded.State.AppSeconds.Count == 512, "bounded activity counters");
+Check(!SavedState.ValidApp("../x.exe") && !SavedState.ValidApp("x.exe\n") && SavedState.ValidApp("my app.exe"), "executable input validation");
+var folder = Path.Combine(Path.GetTempPath(), "trackvite-checks-" + Guid.NewGuid());
+Directory.CreateDirectory(folder);
+try
+{
+    var path = Path.Combine(folder, "state.json"); var store = new StateStore(path);
+    Check(store.Load().Tasks.Count == 0 && !store.ReadOnly, "first launch");
+    Check(store.Save(state), "atomic initial save");
+    var restoredStore = new StateStore(path); var restored = restoredStore.Load();
+    Check(restored.IsValid() && restored.Tasks[0].Title == "Code" && restored.AppSeconds["CODE.EXE"] == 1, "state roundtrip and dictionary comparer");
+    Check(store.Save(restored) && File.Exists(path + ".bak"), "previous snapshot backup");
+    File.WriteAllText(path, "{broken"); var broken = new StateStore(path); broken.Load();
+    Check(broken.ReadOnly && !broken.Save(new SavedState()) && File.ReadAllText(path) == "{broken", "damaged data preserved");
+    File.WriteAllText(path, "{\"Version\":99}"); var newer = new StateStore(path); newer.Load();
+    Check(newer.ReadOnly && !newer.Save(state), "future versions preserved");
+    File.WriteAllText(path, "{\"Tasks\":null}"); var missing = new StateStore(path); missing.Load();
+    Check(missing.ReadOnly, "null collections safely rejected");
+    using (var file = File.Create(path)) file.SetLength(StateStore.MaxBytes + 1);
+    var oversized = new StateStore(path); oversized.Load();
+    Check(oversized.ReadOnly && !oversized.Save(state), "oversized data preserved");
+    var bad = new SavedState(); bad.AppSeconds["code.exe"] = double.NaN;
+    Check(!bad.IsValid(), "nonfinite counters rejected");
+    bad = new SavedState(); bad.Tasks.Add(new FocusTask { Title = "" });
+    Check(!bad.IsValid(), "empty task rejected");
+    var asDirectory = Path.Combine(folder, "not-file"); Directory.CreateDirectory(asDirectory);
+    var failure = new StateStore(asDirectory);
+    Check(!failure.Save(state) && failure.Error is not null, "save error reported without crash");
+}
+finally { Directory.Delete(folder, true); }
+Console.WriteLine($"{checks} checks passed.");

@@ -1,0 +1,63 @@
+Trackvite Windows Alpha 0.1
+==========================
+
+Requirements: Windows 11, x64 or ARM64 (choose the matching download).
+This is a portable, self-contained application. No .NET installation or
+administrator access is required. Extract the WHOLE zip into a folder you
+can keep, then launch Trackvite.exe. Do not run directly inside the zip.
+
+This alpha is unsigned. Windows SmartScreen may display a warning.
+Only run a copy downloaded from the project's GitHub release whose SHA256
+matches the checksum. No code-signing certificate is included.
+
+GET STARTED
+1. Select New task, choose a name, duration and app executable names.
+   Choose running apps helps with names such as code.exe or discord.exe.
+2. Create the task, then choose Start now. Resume schedules arms tasks that
+   should run at their scheduled time. Tasks are independent of Screen Time.
+3. Start tracking enables today's general app statistics and daily limits.
+4. App limits accepts executable names; 0 minutes means block immediately.
+   A focus reminder appears over a restricted app. It does not terminate apps
+   or prevent bypassing the reminder. Dismiss pauses reminders for 30 seconds.
+5. Closing the main window keeps the app in the tray by default. Use the tray
+   menu to open, pause everything or exit. Disable tray behaviour in Settings
+   if you prefer closing to exit. There is no automatic start at Windows login.
+
+PRIVACY & DATA
+Everything stays in %LOCALAPPDATA%\Trackvite\state.json. A previous save is
+kept in state.json.bak. Tracking starts OFF after every launch. No screenshots,
+window titles, keystrokes, browser history, network requests or analytics.
+Data is not encrypted by Trackvite. Do not share state.json in public issues.
+The single-file .NET runtime may extract native components into the user's
+normal temporary .net directory on first launch.
+
+Idle after 60 seconds, lock, sleep and offline intervals do not count as active
+time. Windows that deny process access are skipped. Counters reset at local
+midnight. Schedules use local wall-clock time and run only while tasks are
+armed and Trackvite is running. Overlapping tasks run one at a time. Starting
+a daily task now also changes its daily start time. Finishing skips today's
+occurrence. Task statistics are cumulative across repeated sessions.
+
+KNOWN LIMITATIONS
+Website tracking/blocking, OCR, attachments and macOS data import are not
+implemented. App identity is the executable filename, so apps sharing the
+same name share a counter. Some packaged/system apps may appear under host
+process names. This is a voluntary focus aid, not a security boundary.
+
+TROUBLESHOOTING
+- Already running: open the tray overflow and double-click Trackvite.
+- Wrong architecture: download win-x64 for Intel/AMD or win-arm64 for ARM.
+- Damaged/newer data: the original file is preserved and saving is disabled.
+  Exit the app, back up state.json and state.json.bak, then move state.json
+  aside to start clean. Never delete your only copy.
+- Failure: look for crash.txt in the data folder. It contains exception type
+  and stack trace, not your task titles or activity. Review it before sharing.
+- To uninstall: Exit in the tray, then delete the extracted app folder.
+  Delete the local data folder separately only if you want to erase history.
+
+Checksums in PowerShell:
+  Get-FileHash .\Trackvite-Alpha-0.1-Windows-win-x64.zip -Algorithm SHA256
+Compare the result with the matching .sha256 file from GitHub.
+
+Source & reports: https://github.com/xsezeska-boop/Trackvite
+License: PolyForm Noncommercial 1.0.0. See LICENSE and NOTICE.

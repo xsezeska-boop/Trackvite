@@ -2,7 +2,7 @@
   <img src="Resources/AppIcon.png" width="128" alt="Trackvite app icon">
 </p>
 
-# Trackvite · Beta 1.1
+# Trackvite · macOS Beta 1.1 / Windows Alpha 0.1
 
 A native macOS app for focused work, task statistics and screen time. Create a task, choose your work apps, limit distractions and see where your time goes.
 
@@ -31,7 +31,15 @@ A native macOS app for focused work, task statistics and screen time. Create a t
   </tr>
 </table>
 
-## Changes in Beta 1.1
+## Windows Alpha 0.1
+
+A separate native Windows client is available for **Windows 11 x64 and ARM64**. It includes focus tasks, daily schedules, foreground app statistics, idle detection, app limits with focus reminders, system tray controls and local persistence. Website rules, OCR and attachments are not implemented in the Windows alpha.
+
+[Download Windows Alpha 0.1](https://github.com/xsezeska-boop/Trackvite/releases/tag/windows-v0.1.0-alpha.1) · [Windows build and checks](windows/README.md) · [Installation and limitations](windows/INSTALL.txt)
+
+Portable and self-contained; no .NET installation or administrator access required. Unsigned early testing build. Both CPU architectures are built and smoke-tested on native Windows GitHub runners; real-PC testing remains necessary. The rest of this README describes the macOS app.
+
+## Changes in macOS Beta 1.1
 
 - Immediate app and website blocking without a one-minute allowance.
 - Automatic browser discovery, capability-based adapters and Built-in browser labels for embedded browsers.

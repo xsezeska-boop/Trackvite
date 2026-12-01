@@ -18,3 +18,8 @@ dist/
 .idea/
 .codex/
 .agents/
+
+# Windows / .NET build outputs
+**/bin/
+**/obj/
+artifacts/

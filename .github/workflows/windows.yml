@@ -1,0 +1,88 @@
+name: Windows Alpha
+on:
+  push:
+    branches: [main]
+    tags: ['windows-v*']
+    paths: ['windows/**', 'scripts/*windows.ps1', '.github/workflows/windows.yml', 'LICENSE', 'NOTICE']
+  pull_request:
+    paths: ['windows/**', 'scripts/*windows.ps1', '.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    name: Build and test ${{ matrix.rid }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            rid: win-x64
+          - runner: windows-11-arm
+            rid: win-arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Core regression checks
+        shell: pwsh
+        run: |
+          dotnet run --project windows/Trackvite.Checks -c Release | Tee-Object core-checks.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Core checks failed' }
+      - name: Publish standalone app
+        shell: pwsh
+        run: ./scripts/build-windows.ps1 -Runtime '${{ matrix.rid }}' -SkipChecks
+      - name: Launch and render packaged app
+        shell: pwsh
+        run: ./scripts/test-windows.ps1 -Executable 'artifacts/Trackvite-Alpha-0.1-Windows-${{ matrix.rid }}/Trackvite.exe' -OutputDirectory 'artifacts/smoke-${{ matrix.rid }}'
+      - name: Archive portable distribution and checksum
+        shell: pwsh
+        run: |
+          $name = 'Trackvite-Alpha-0.1-Windows-${{ matrix.rid }}'
+          Compress-Archive -Path "artifacts/$name/*" -DestinationPath "artifacts/$name.zip"
+          $hash = (Get-FileHash "artifacts/$name.zip" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $name.zip" | Set-Content "artifacts/$name.zip.sha256" -Encoding utf8NoBOM
+      - name: Upload distribution
+        uses: actions/upload-artifact@v4
+        with:
+          name: distribution-${{ matrix.rid }}
+          path: |
+            artifacts/*.zip
+            artifacts/*.sha256
+          if-no-files-found: error
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checks-${{ matrix.rid }}
+          path: |
+            core-checks.txt
+            artifacts/smoke-*/
+  release:
+    if: startsWith(github.ref, 'refs/tags/windows-v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: distribution-*
+          merge-multiple: true
+          path: release-assets
+      - name: Publish Windows prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME" release-assets/*
+          --title "Trackvite Windows Alpha 0.1"
+          --notes-file windows/RELEASE_NOTES.md
+          --prerelease
+          --verify-tag
