@@ -19,8 +19,12 @@ internal sealed class TaskDialog : Window
         System.Windows.Automation.AutomationProperties.SetAutomationId(title, "TaskTitle");
         System.Windows.Automation.AutomationProperties.SetAutomationId(minutes, "TaskMinutes");
         Title = "New focus task"; Width = 540; Height = 730; MinHeight = 550; ResizeMode = ResizeMode.CanResize; WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        var panel = new StackPanel { Margin = new Thickness(26) };
-        Content = new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+        var panel = new StackPanel { Margin = new Thickness(26, 20, 26, 8) };
+        var footer = new StackPanel { Margin = new Thickness(26, 8, 26, 20) };
+        var layout = new DockPanel();
+        DockPanel.SetDock(footer, Dock.Bottom); layout.Children.Add(footer);
+        layout.Children.Add(new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
+        Content = layout;
         panel.Children.Add(new TextBlock { Text = "One task, a little more focus.", FontSize = 23, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 20) });
         Field(panel, "Task name", title); Field(panel, "Duration · 1–1440 minutes", minutes);
         Field(panel, "Start date", date); Field(panel, "Start time · HH:mm", time); panel.Children.Add(daily);
@@ -29,7 +33,7 @@ internal sealed class TaskDialog : Window
         panel.Children.Add(new TextBlock { Text = "Work apps take priority over task distractions. Global app limits still apply. Website rules are not available in this alpha.", Foreground = (Brush)FindResource("Muted"), FontSize = 12, Margin = new Thickness(0, 10, 0, 10) });
         var save = new Button { Content = "Create task", IsDefault = true, Background = (Brush)FindResource("Accent"), Foreground = Brushes.Black };
         System.Windows.Automation.AutomationProperties.SetAutomationId(save, "SaveTask");
-        save.Click += (_, _) => Save(); panel.Children.Add(save); panel.Children.Add(error);
+        save.Click += (_, _) => Save(); footer.Children.Add(save); footer.Children.Add(error);
         Loaded += (_, _) => title.Focus();
     }
     private Button PickButton(TextBox target)
