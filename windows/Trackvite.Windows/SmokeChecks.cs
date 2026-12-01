@@ -24,15 +24,18 @@ internal static class SmokeChecks
             foreach (var page in new[] { "tasks", "usage", "limits", "settings" })
             {
                 window.Navigate(page);
+                await Task.Delay(250); // Let the compositor finish the newly visible visual tree.
                 await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
                 Capture(window, Path.Combine(folder, page + ".png"));
             }
             var dialog = new TaskDialog(window); dialog.Show(); VerifyTheme(dialog);
-            await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
+            await Task.Delay(250); // Let the compositor finish the newly visible visual tree.
+                await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
             Capture(dialog, Path.Combine(folder, "new-task.png")); dialog.Close();
             VerifyTaskForm(window);
             var shield = new FocusShield("discord.exe", "Stay with Build something meaningful", () => { }); shield.Show(); VerifyTheme(shield);
-            await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
+            await Task.Delay(250); // Let the compositor finish the newly visible visual tree.
+                await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
             Capture(shield, Path.Combine(folder, "focus-reminder.png")); shield.Close();
             _ = NativeActivity.Read(); _ = NativeActivity.RunningApps();
             if (!window.Store.Save(window.Engine.State)) throw new InvalidOperationException(window.Store.Error);
