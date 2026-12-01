@@ -15,7 +15,10 @@ internal sealed class TaskDialog : Window
     public FocusTask? Result { get; private set; }
     public TaskDialog(Window owner)
     {
-        Owner = owner; Title = "New focus task"; Width = 540; Height = 730; MinHeight = 550; ResizeMode = ResizeMode.CanResize; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        Style = (Style)FindResource(typeof(Window)); Owner = owner;
+        System.Windows.Automation.AutomationProperties.SetAutomationId(title, "TaskTitle");
+        System.Windows.Automation.AutomationProperties.SetAutomationId(minutes, "TaskMinutes");
+        Title = "New focus task"; Width = 540; Height = 730; MinHeight = 550; ResizeMode = ResizeMode.CanResize; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         var panel = new StackPanel { Margin = new Thickness(26) };
         Content = new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         panel.Children.Add(new TextBlock { Text = "One task, a little more focus.", FontSize = 23, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 20) });
@@ -25,6 +28,7 @@ internal sealed class TaskDialog : Window
         Field(panel, "Distracting apps · executable names, comma separated", blocked); panel.Children.Add(PickButton(blocked));
         panel.Children.Add(new TextBlock { Text = "Work apps take priority over task distractions. Global app limits still apply. Website rules are not available in this alpha.", Foreground = (Brush)FindResource("Muted"), FontSize = 12, Margin = new Thickness(0, 10, 0, 10) });
         var save = new Button { Content = "Create task", IsDefault = true, Background = (Brush)FindResource("Accent"), Foreground = Brushes.Black };
+        System.Windows.Automation.AutomationProperties.SetAutomationId(save, "SaveTask");
         save.Click += (_, _) => Save(); panel.Children.Add(save); panel.Children.Add(error);
         Loaded += (_, _) => title.Focus();
     }
@@ -33,7 +37,7 @@ internal sealed class TaskDialog : Window
         var button = new Button { Content = "Choose running apps…", HorizontalAlignment = HorizontalAlignment.Left, FontSize = 12 };
         button.Click += (_, _) =>
         {
-            var picker = new Window { Owner = this, Title = "Running applications", Width = 400, Height = 440, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+            var picker = new Window { Style = (Style)FindResource(typeof(Window)), Owner = this, Title = "Running applications", Width = 400, Height = 440, WindowStartupLocation = WindowStartupLocation.CenterOwner };
             var dock = new DockPanel { Margin = new Thickness(20) };
             var add = new Button { Content = "Use selected apps" }; DockPanel.SetDock(add, Dock.Bottom); dock.Children.Add(add);
             var list = new ListBox { SelectionMode = SelectionMode.Multiple, ItemsSource = NativeActivity.RunningApps() }; dock.Children.Add(list); picker.Content = dock;

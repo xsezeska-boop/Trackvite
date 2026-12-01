@@ -4,7 +4,7 @@ internal sealed class FocusShield : Window
 {
     public FocusShield(string app, string reason, Action manage)
     {
-        Title = "Trackvite · Focus reminder"; Width = 480; Height = 285; ResizeMode = ResizeMode.NoResize; Topmost = true; ShowInTaskbar = false; WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        Style = (Style)FindResource(typeof(Window)); Title = "Trackvite · Focus reminder"; Width = 480; Height = 285; ResizeMode = ResizeMode.NoResize; Topmost = true; ShowInTaskbar = false; WindowStartupLocation = WindowStartupLocation.CenterScreen;
         var panel = new StackPanel { Margin = new Thickness(28) };
         panel.Children.Add(new TextBlock { Text = "A moment to refocus", FontSize = 26, FontWeight = FontWeights.SemiBold });
         panel.Children.Add(new TextBlock { Text = reason, Margin = new Thickness(0, 14, 0, 6) });
