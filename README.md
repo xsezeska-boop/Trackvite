@@ -1,157 +1,144 @@
 <p align="center">
-  <img src="Resources/AppIcon.png" width="128" alt="Trackvite app icon">
+  <img src="Resources/AppIcon.png" width="112" alt="Trackvite icon">
 </p>
 
-# Trackvite · macOS Beta 1.1 / Windows Alpha 0.1
+<h1 align="center">Trackvite</h1>
+<p align="center">Make room for focus. See where your time goes.</p>
+<p align="center">
+  <a href="https://github.com/xsezeska-boop/Trackvite/releases/tag/v1.1.0-beta.1"><img src="https://img.shields.io/badge/macOS-Beta_1.1-7C83FD" alt="macOS Beta 1.1"></a>
+  <a href="https://github.com/xsezeska-boop/Trackvite/releases/tag/windows-v0.1.0-alpha.1"><img src="https://img.shields.io/badge/Windows-Alpha_0.1-F2B86B" alt="Windows Alpha 0.1"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm_Noncommercial-8BBDA5" alt="PolyForm Noncommercial license"></a>
+</p>
+<p align="center">
+  <a href="#downloads">Downloads</a> · <a href="#macos">macOS</a> · <a href="#windows">Windows</a> · <a href="#compare-the-platforms">Compare platforms</a> · <a href="#privacy">Privacy</a> · <a href="#build-from-source">Build from source</a>
+</p>
 
-Native desktop apps for focused work, task statistics and screen time. Create a task, choose your work apps, limit distractions and see where your time goes. The macOS client is in beta; the separate Windows client is in early alpha.
+Trackvite is a native desktop focus and screen-time app. Plan a task, choose your work apps, reduce distractions and review your activity. There are two separate native clients: **SwiftUI for macOS** and **WPF for Windows**, both with an English interface and local data storage.
 
-**macOS 14+ · SwiftUI · Beta 1.1** / **Windows 11 · WPF · Alpha 0.1** · English interface
+## Downloads
+
+Choose your operating system and processor. These are early testing releases; the Windows alpha has fewer features than the macOS beta.
+
+| Platform | Requirements | Download | Release notes | SHA256 |
+| --- | --- | --- | --- | --- |
+| **macOS · Beta 1.1** | macOS 14+, Apple Silicon (M-series) | [Download macOS ZIP](https://github.com/xsezeska-boop/Trackvite/releases/download/v1.1.0-beta.1/Trackvite-Beta-1.1-macOS-arm64.zip) | [macOS release](https://github.com/xsezeska-boop/Trackvite/releases/tag/v1.1.0-beta.1) | [Checksums](https://github.com/xsezeska-boop/Trackvite/releases/download/v1.1.0-beta.1/SHA256SUMS.txt) |
+| **Windows · Alpha 0.1** | Windows 11, Intel / AMD x64 | [Download Windows x64 ZIP](https://github.com/xsezeska-boop/Trackvite/releases/download/windows-v0.1.0-alpha.1/Trackvite-Alpha-0.1-Windows-win-x64.zip) | [Windows release](https://github.com/xsezeska-boop/Trackvite/releases/tag/windows-v0.1.0-alpha.1) | [Checksum](https://github.com/xsezeska-boop/Trackvite/releases/download/windows-v0.1.0-alpha.1/Trackvite-Alpha-0.1-Windows-win-x64.zip.sha256) |
+| **Windows · Alpha 0.1** | Windows 11, ARM64 | [Download Windows ARM64 ZIP](https://github.com/xsezeska-boop/Trackvite/releases/download/windows-v0.1.0-alpha.1/Trackvite-Alpha-0.1-Windows-win-arm64.zip) | [Windows release](https://github.com/xsezeska-boop/Trackvite/releases/tag/windows-v0.1.0-alpha.1) | [Checksum](https://github.com/xsezeska-boop/Trackvite/releases/download/windows-v0.1.0-alpha.1/Trackvite-Alpha-0.1-Windows-win-arm64.zip.sha256) |
+
+**macOS:** the download is ad-hoc signed, without Developer ID or notarization; macOS may block launch. No Intel/universal package is provided. **Windows:** the portable app is unsigned; SmartScreen may warn. The .NET runtime is included, and administrator access is not required. Extract the complete ZIP and read its `INSTALL.txt` before launching.
+
+## macOS
+
+**Beta 1.1 · macOS 14+ · Apple Silicon download · SwiftUI**
+
+Focus tasks, app and website activity, daily app/site limits and optional on-device screen-text recognition.
 
 <p align="center">
-  <a href="docs/screenshots/tasks.png">
-    <img src="docs/screenshots/tasks.png" width="100%" alt="Trackvite task in progress with live app usage and a website-blocked notification">
-  </a>
-  <br>
-  <sub>Focus on a task and see where your time goes.</sub>
+  <a href="docs/screenshots/tasks.png"><img src="docs/screenshots/tasks.png" width="100%" alt="Trackvite for macOS showing a focus task, app usage and a website restriction notification"></a>
+  <br><sub>macOS · Focus tasks and live app statistics.</sub>
 </p>
 
 <table>
   <tr>
-    <td width="50%" align="center">
-      <a href="docs/screenshots/screen-time.png"><img src="docs/screenshots/screen-time.png" width="100%" alt="Trackvite Screen Time showing application and website activity"></a>
-      <br><strong>Screen Time</strong><br>
-      <sub>App and website usage in one place.</sub>
-    </td>
-    <td width="50%" align="center">
-      <a href="docs/screenshots/restrictions.png"><img src="docs/screenshots/restrictions.png" width="100%" alt="Trackvite website restrictions with an actionable in-app notification"></a>
-      <br><strong>Distraction limits</strong><br>
-      <sub>Block distractions with clear in-app guidance.</sub>
-    </td>
+    <td width="50%"><a href="docs/screenshots/screen-time.png"><img src="docs/screenshots/screen-time.png" width="100%" alt="macOS Screen Time with app and website usage"></a></td>
+    <td width="50%"><a href="docs/screenshots/restrictions.png"><img src="docs/screenshots/restrictions.png" width="100%" alt="macOS app and website restrictions"></a></td>
   </tr>
 </table>
 
-## Windows Alpha 0.1
+- Create tasks with durations, work apps, attached files/folders, scheduled starts and daily repeats.
+- Review cumulative task statistics and independent Screen Time totals, including active browser websites.
+- Set daily app and website allowances, or block immediately while tracking is on.
+- Discover browsers automatically and use compatible browser scripting to close verified blocked active tabs.
+- Save tasks, rules, preferences and activity locally in a versioned JSON snapshot.
 
-A separate native Windows client is available for **Windows 11 x64 and ARM64**. It includes focus tasks, daily schedules, foreground app statistics, idle detection, app limits with focus reminders, system tray controls and local persistence. Website rules, OCR and attachments are not implemented in the Windows alpha.
+**Get started:** extract the app, move `Trackvite.app` to Applications, then grant Accessibility, Screen Recording and Automation for a supported browser in Settings. All three access categories are required for tracking. Create a task or start Screen Time.
 
-[Download Windows Alpha 0.1](https://github.com/xsezeska-boop/Trackvite/releases/tag/windows-v0.1.0-alpha.1) · [Windows build and checks](windows/README.md) · [Installation and limitations](windows/INSTALL.txt)
+Website restrictions are reactive and depend on browser compatibility. Restricted apps display a focus screen; they are not terminated. Signing and permission grants need care when replacing builds.
 
-Portable and self-contained; no .NET installation or administrator access required. Unsigned early testing build. Both CPU architectures are built and smoke-tested on native Windows GitHub runners; real-PC testing remains necessary. The rest of this README describes the macOS app.
+[macOS installation, permissions, privacy and build guide](docs/MACOS.md) · [Beta 1.1 release notes](https://github.com/xsezeska-boop/Trackvite/releases/tag/v1.1.0-beta.1)
+
+## Windows
+
+**Alpha 0.1 · Windows 11 · x64 / ARM64 · WPF / .NET 10**
+
+A separate native Windows client with focus tasks, app activity, daily app allowances and system tray controls.
 
 <p align="center">
-  <a href="docs/screenshots/windows-screen-time.png"><img src="docs/screenshots/windows-screen-time.png" width="100%" alt="Native Trackvite Windows alpha showing foreground app statistics and the focus timer"></a>
-  <br><sub>Windows client rendered on a Windows runner with synthetic test data.</sub>
+  <a href="docs/screenshots/windows-screen-time.png"><img src="docs/screenshots/windows-screen-time.png" width="100%" alt="Trackvite for Windows showing a focus timer and foreground app statistics"></a>
+  <br><sub>Windows · App activity and focus timer, rendered on a Windows runner with synthetic test data.</sub>
 </p>
 
-## Changes in macOS Beta 1.1
+- Create focus tasks with work apps, distractions, durations and daily schedules.
+- Track foreground apps; exclude idle time after 60 seconds, lock, sleep and closed periods.
+- Set daily app allowances or immediate focus reminders. Apps are never terminated.
+- Keep controls in the system tray, pause everything or exit explicitly.
+- Save locally with atomic replacement, a previous-save backup and damaged-data protection.
 
-- Immediate app and website blocking without a one-minute allowance.
-- Automatic browser discovery, capability-based adapters and Built-in browser labels for embedded browsers.
-- Local JSON persistence for tasks, schedules, limits, preferences and usage statistics.
-- Strict permission checks for all tracking and actual task activation, including scheduled and restored tasks.
-- Actionable in-app notifications and a responsive Start tracking button that explains missing access.
-- Regression checks for persistence, permissions, browser discovery, notifications and task-start paths.
+**Get started:** choose x64 for Intel/AMD or ARM64 for an ARM PC, extract the entire ZIP and run `Trackvite.exe`. Create a task and select **Start now**, or use **Resume schedules**. **Start tracking** enables general Screen Time and daily limits. Tracking is off after every launch. Closing the window keeps the app in the tray by default; use the tray menu to exit.
 
-## Features
+Website activity/rules, OCR, attachments, an installer and macOS data import are not implemented. App restrictions are dismissible reminders. Schedules run only while the app is open and tasks are armed; overlapping tasks run one at a time.
 
-- **Tasks:** custom durations, multiple work apps, attached files and folders, scheduled starts and daily repeats.
-- **Live task statistics:** app icons, cumulative time, distractions and idle time, with website details inside browser rows.
-- **Browsers:** automatically discovers installed HTTP/HTTPS browser handlers through macOS; no browser-selection list is required. Safari/Chrome scripting adapters and accessibility metadata are selected according to the browser’s capabilities.
-- **Screen Time:** independent tracking of apps and active browser tabs. Repeated visits are grouped rather than added as duplicate apps.
-- **Block now:** block selected apps and websites without a time allowance; remains blocked until disabled or removed while Screen Time is tracking.
-- **Daily limits:** individual app and website allowances, with custom hours and minutes. Limits pause when Screen Time is off and reset at local midnight.
-- **Optional screen text:** on-device recognition of visible text. The OCR feature is optional, but Screen Recording permission is required for all tracking by the app’s strict permission policy.
-- **Simple controls:** finish a task, pause tracking, manage permissions and clear the icon cache. In-app confirmations cover task and restriction actions, screen text, tracking and cache clearing. Missing prerequisites show a dismissible hint with Open Settings or Enable Screen Time. Action buttons recheck permissions before enabling anything.
+**Validation:** both release packages passed 32 core checks plus packaged startup, theme, form interaction, page rendering, persistence and pause checks on native Windows x64 and ARM64 runners. Downloaded ZIPs were verified for integrity, SHA256 and EXE architecture. Physical-PC interaction, tray clicks, lock/sleep and multiple displays still need manual testing.
 
-## Download Beta 1.1
+[Windows installation and troubleshooting](windows/INSTALL.txt) · [Windows build and checks](windows/README.md) · [Alpha 0.1 release notes](https://github.com/xsezeska-boop/Trackvite/releases/tag/windows-v0.1.0-alpha.1) · [Release validation run](https://github.com/xsezeska-boop/Trackvite/actions/runs/46649522205)
 
-[Download Trackvite Beta 1.1 for Apple Silicon](https://github.com/xsezeska-boop/Trackvite/releases/download/v1.1.0-beta.1/Trackvite-Beta-1.1-macOS-arm64.zip) · [Release notes](https://github.com/xsezeska-boop/Trackvite/releases/tag/v1.1.0-beta.1)
+## Compare the platforms
 
-Requires macOS 14 or later on Apple Silicon (M-series). This download is **not an Intel/universal build**. Unzip it and move `Trackvite.app` to Applications before granting macOS permissions. See the included `INSTALL.txt` and checksum file.
+| Capability | macOS Beta 1.1 | Windows Alpha 0.1 |
+| --- | --- | --- |
+| Focus tasks, work apps and daily schedules | Available | Available |
+| Foreground app statistics and idle handling | Available | Available |
+| Daily app allowances | Focus/limit screen | Dismissible focus reminder |
+| Website activity and daily website limits | Available; browser-dependent | Not implemented |
+| Blocked active browser tab closing | Compatible Safari/Chrome scripting | Not implemented |
+| Optional on-device screen-text recognition | Available; permissions required | Not implemented |
+| Files and folders attached to tasks | Available | Not implemented |
+| Local persistence | Versioned JSON | Versioned JSON with previous-save backup |
+| Packaged architectures | Apple Silicon | x64 and ARM64 |
+| Accounts or cloud sync | None | None |
 
-**Early testing build:** ad-hoc signed, without Developer ID or Apple notarization. macOS may block launch under its default security settings. The source is available for inspection and local building; a notarized public distribution is still pending.
+Both clients are voluntary focus tools. They are not tamper-proof parental controls or network filters. Data is not synced or imported between platforms.
 
-## Build and run
+## Privacy
 
-Install Xcode Command Line Tools or Xcode, then run these commands from the project folder:
+No accounts, analytics backend or cloud sync. Neither client records keystroke contents or saves screenshots during normal use. Saved data is **not encrypted by Trackvite**.
+
+| | macOS | Windows |
+| --- | --- | --- |
+| Local data | `~/Library/Application Support/Trackvite/state.json` | `%LOCALAPPDATA%\Trackvite\state.json` |
+| Saved activity | App/window titles and sanitized website addresses may be included | Executable names and durations; no window titles or URLs |
+| Network access | Missing website icons can trigger HTTPS requests, including to external icon hosts | No app network requests |
+| Save timing | About every 30 seconds, on normal exit or sleep | Every 15 seconds, on changes, lock, suspend and exit |
+
+A crash can lose the last unsaved interval. Damaged, oversized or unsupported saved files are preserved. See the [macOS privacy details](docs/MACOS.md#privacy-and-network-access) and [Windows data instructions](windows/INSTALL.txt) before sharing logs or backups.
+
+## Build from source
+
+### macOS · Xcode Command Line Tools or Xcode
 
 ```sh
 bash scripts/build.sh
 open dist/Trackvite.app
 ```
 
-The app is built locally; generated bundles and build caches are excluded from Git. The repository includes the macOS icon. To regenerate its sizes from the PNG:
+See the [macOS guide](docs/MACOS.md) for signing, permission identity and Swift checks.
 
-```sh
-bash scripts/build-icon.sh
+### Windows · .NET 10 SDK
+
+```powershell
+./scripts/build-windows.ps1 -Runtime win-x64
+# On an ARM64 Windows PC:
+./scripts/build-windows.ps1 -Runtime win-arm64
 ```
 
-### Signing and permissions
+See the [Windows guide](windows/README.md) for core checks and packaged UI checks. The [Windows Alpha workflow](https://github.com/xsezeska-boop/Trackvite/actions/workflows/windows.yml) builds and tests both architectures; release tags publish only after both succeed.
 
-This beta does not include a Developer ID certificate or a notarized public release. Local builds use an available Apple Development or Developer ID Application signing identity, or ad-hoc signing when none is installed. You can select an identity explicitly:
+## Feedback and contributions
 
-```sh
-TRACKVITE_SIGNING_IDENTITY="your signing identity" bash scripts/build.sh
-```
+[Report an issue](https://github.com/xsezeska-boop/Trackvite/issues) with your **operating system, OS version, processor architecture, app version**, steps to reproduce and expected behavior. For macOS browser or permission problems, also include the browser and affected permission category. Remove private task titles, app/window titles, website addresses and screen contents from screenshots and logs. Do not post `state.json` publicly.
 
-Ad-hoc signing changes the app's permission identity when the signed contents change. macOS can then show an enabled permission for an older build while denying the current one. To avoid silently breaking existing grants, the build script refuses to replace a changed ad-hoc installation by default. An intentional replacement requires:
+Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). The macOS source is in `Sources/Tracker`; the Windows source is in `windows/`.
 
-```sh
-TRACKVITE_REPLACE_ADHOC=1 bash scripts/build.sh
-```
+## License
 
-After replacement, permissions may need to be granted again. If macOS retains an outdated entry, remove that Trackvite entry in System Settings and add the current `dist/Trackvite.app`. The app's Settings includes **Show app**, **Check again** and **Restart Trackvite**. The bundle identifier is `local.trackvite.prototype`.
-
-## Getting started
-
-1. Open **Settings**. Allow Accessibility, Screen Recording and Automation for at least one supported browser. All three access categories are required before any Screen Time or task statistics can be collected. Start tracking stays clickable to explain missing access; its action never starts collection without permission. Switching to an unapproved scriptable browser also pauses collection. Screen text recognition itself remains optional.
-2. Open **Tasks**, create a named task, choose its work apps, duration and distractions, then start or schedule it.
-3. View live app totals below the current task. Use **Finish task** to end it early.
-4. Open **Screen Time** and choose **Start tracking** for general activity. This is independent of task tracking.
-5. Use **Add limit** to set an app or website allowance. Click a limit's name to edit it, or turn it off at any time.
-
-## Privacy and network access
-
-- Tasks, schedules, usage statistics, restrictions, daily counters and preferences are saved locally in `~/Library/Application Support/Trackvite/state.json`. No backend or database is used. One versioned JSON snapshot is overwritten atomically, limited to 12 MiB, with owner-only file permissions. It is not encrypted by Trackvite.
-- Changes are coalesced for about 30 seconds and flushed on normal exit or sleep. A forced kill or crash can lose the last unsaved interval. Unreadable, oversized or unsupported saved files are left unchanged rather than silently overwritten.
-- App/site time is never credited for the period while Trackvite is closed. Active schedules use their original wall-clock dates; daily budgets reset at local midnight. The previous Screen Time and optional screen-text settings are restored on launch. Icon caches and OCR text are not persisted.
-- Trackvite does not save screenshots, video or audio. Local activity summaries can contain app/window titles and visited page paths; URL queries and fragments are removed. Optional OCR runs on-device; ordinary tracking reads app activation and browser metadata.
-- The app does not record keystroke contents or upload activity to an analytics backend. There are no accounts, cloud sync or subscriptions in this beta.
-- App icons are read from installed applications. Website icons are first looked up in Safari's local favicon cache when accessible.
-- Missing website icons trigger HTTPS requests to the website and its advertised icon URLs. This can include the site's home page to locate an icon, redirects and externally hosted icons. Those hosts receive normal network request information, including your IP address. Requests use an ephemeral session without persistent cookies, credentials or disk caching. The app is therefore **not entirely offline**.
-- **Clear cache** clears cached icons and failed icon lookups. It does not delete tasks or usage statistics; visible icons may be fetched again.
-
-Denied or revoked required access disables tracking, browser monitoring, OCR and task activity accounting, and prevents tasks from entering the active state. Previously saved statistics remain visible. When access is restored, Screen Time must be started again; tasks still within their scheduled window can resume accounting without counting the blocked interval.
-
-## Known beta limitations
-
-- Website restrictions are reactive: a blocked page can load before the active tab is detected and closed. Only the verified blocked active tab is closed; the browser itself remains available.
-- Tab closing supports Safari and compatible Chrome-style scripting dictionaries through Automation. Newly discovered browsers without compatible scripting use accessibility metadata for tracking; tab closing is unavailable unless their scripting dictionary supports it. Detection does not guarantee a browser exposes tab addresses. macOS consent remains required.
-- Restricted apps are covered by a focus/limit screen; they are not quit or hidden. This is a voluntary focus tool, not a tamper-proof parental control or network filter.
-- General activity and task statistics are separate. Daily budgets count active time tracked during this launch, including tracked time before a limit was added. Idle time is excluded from budgets.
-- Counters and histories are bounded. App/site budget counters are limited to 512 each, daily rules to 64, tasks to 100, and detailed task app/site statistics have their own caps.
-- macOS permissions and signing still require care during development. Stable signing and notarization are needed before a polished direct-download release.
-
-## Checks
-
-Standalone assertion-based Swift checks are in `Tests/`. For example, to check daily budgets:
-
-```sh
-swiftc Sources/Tracker/ScreenTimeBudget.swift Tests/ScreenTimeBudgetChecks.swift -o /tmp/trackvite-budget-checks
-/tmp/trackvite-budget-checks
-```
-
-`LocalStateChecks.swift` tests saved-data round trips, real tracker restoration, offline time handling, private permissions, damaged files and size limits using a temporary directory. `BrowserRegistryChecks.swift` tests discovery and capability selection without launching browsers.
-
-Other checks cover task classification, cumulative statistics, schedules, subdomain matching, idle handling, bounded data and safe tab-closing scripts. Script checks do not close real user tabs. `NetworkSiteIconChecks.swift` makes real network requests.
-
-## Feedback
-
-When reporting a problem, include your macOS version, browser, steps to reproduce and expected behavior. For permission issues, specify which Settings row is affected. Redact private window titles, website addresses and screen contents before posting screenshots or logs.
-
-## License and contributions
-
-Trackvite is **source-available for noncommercial use** under the [PolyForm Noncommercial License 1.0.0](LICENSE), SPDX `PolyForm-Noncommercial-1.0.0`. Noncommercial use, modification and redistribution are permitted under its terms. Commercial use is not granted. Keep the license and [required notices](NOTICE) with redistributed copies. This is not an OSI-approved open-source license.
-
-Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md), open an issue or submit a pull request. You do not need write access to the main repository to propose changes.
+Trackvite is **source-available for noncommercial use** under [PolyForm Noncommercial 1.0.0](LICENSE), SPDX `PolyForm-Noncommercial-1.0.0`. Noncommercial use, modification and redistribution are permitted under its terms. Commercial use is not granted. Keep [LICENSE](LICENSE) and [NOTICE](NOTICE) with redistributed copies. This is not an OSI-approved open-source license.
